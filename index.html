@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Über mich – padilla.ch</title>
+  <meta name="description" content="Persönliche Seite von Juan – padilla.ch">
+  <style>
+    :root {
+      --bg: #faf9f7; --fg: #1f1f1f; --muted: #6b6b6b; --accent: #c2410c; --card: #ffffff; --line: #e7e5e4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #161616; --fg: #ececec; --muted: #a3a3a3; --accent: #fb923c; --card: #1f1f1f; --line: #2e2e2e; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 72px 24px 48px; }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent); color: #fff; font-size: 40px; font-weight: 600; margin-bottom: 24px;
+    }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 8px; }
+    .tagline { color: var(--muted); font-size: 1.15rem; margin: 0 0 40px; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 40px 0 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+    ul { padding-left: 1.2em; margin: 0; }
+    a { color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .links a {
+      text-decoration: none; border: 1px solid var(--line); background: var(--card);
+      padding: 8px 16px; border-radius: 999px; color: var(--fg);
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer { color: var(--muted); font-size: .9rem; margin-top: 64px; border-top: 1px solid var(--line); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Foto: Bild als foto.jpg ins Repo legen und den div ersetzen durch:
+         <img class="avatar" src="foto.jpg" alt="Foto von Juan" style="object-fit:cover"> -->
+    <div class="avatar" aria-hidden="true">J</div>
+
+    <h1>Hallo, ich bin Juan.</h1>
+    <p class="tagline">Ein, zwei Sätze, was du machst – z.B. Beruf, Wohnort, was dich antreibt.</p>
+
+    <h2>Über mich</h2>
+    <div class="card">
+      <p>Hier steht ein kurzer Text über dich: woher du kommst, was du beruflich machst und was dich interessiert.</p>
+    </div>
+
+    <h2>Was mich begeistert</h2>
+    <div class="card">
+      <ul>
+        <li>Hobby oder Interesse 1</li>
+        <li>Hobby oder Interesse 2</li>
+        <li>Projekt, auf das du stolz bist</li>
+      </ul>
+    </div>
+
+    <h2>Kontakt</h2>
+    <div class="links">
+      <!-- Nur eintragen, was öffentlich sichtbar sein soll -->
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+    </div>
+
+    <footer>© <span id="y"></span> padilla.ch</footer>
+  </main>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
