@@ -3,72 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Über mich – padilla.ch</title>
-  <meta name="description" content="Persönliche Seite von Juan – padilla.ch">
+  <title>padilla.ch</title>
+  <meta name="description" content="Willkommen bei padilla.ch">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230a0a0a'/><circle cx='50' cy='50' r='14' fill='%23ff5a1f'/></svg>">
   <style>
-    :root {
-      --bg: #faf9f7; --fg: #1f1f1f; --muted: #6b6b6b; --accent: #c2410c; --card: #ffffff; --line: #e7e5e4;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #161616; --fg: #ececec; --muted: #a3a3a3; --accent: #fb923c; --card: #1f1f1f; --line: #2e2e2e; }
-    }
-    * { box-sizing: border-box; }
+    :root { --bg: #0a0a0a; --fg: #f2f0eb; --dim: #6f6c66; --accent: #ff5a1f; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
-      margin: 0; background: var(--bg); color: var(--fg);
-      font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--fg);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: grid; place-items: center; overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 680px; margin: 0 auto; padding: 72px 24px 48px; }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--accent); color: #fff; font-size: 40px; font-weight: 600; margin-bottom: 24px;
+    /* weicher Lichtschein, folgt der Maus */
+    .glow {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(600px circle at var(--x, 50%) var(--y, 40%), rgba(255, 90, 31, .13), transparent 60%);
+      transition: background .2s;
     }
-    h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 8px; }
-    .tagline { color: var(--muted); font-size: 1.15rem; margin: 0 0 40px; }
-    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 40px 0 12px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
-    ul { padding-left: 1.2em; margin: 0; }
-    a { color: var(--accent); }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .links a {
-      text-decoration: none; border: 1px solid var(--line); background: var(--card);
-      padding: 8px 16px; border-radius: 999px; color: var(--fg);
+    /* feines Filmkorn */
+    .grain {
+      position: fixed; inset: -50%; pointer-events: none; opacity: .07;
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      animation: grain 1s steps(4) infinite;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    footer { color: var(--muted); font-size: .9rem; margin-top: 64px; border-top: 1px solid var(--line); padding-top: 16px; }
+    @keyframes grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+
+    main { position: relative; padding: 24px; text-align: left; }
+    .label {
+      font: 500 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--dim);
+      opacity: 0; animation: up .8s .1s forwards;
+    }
+    h1 {
+      font-size: clamp(3.2rem, 13vw, 10rem); font-weight: 800;
+      letter-spacing: -.055em; line-height: .95; margin: 14px 0 28px;
+      opacity: 0; animation: up .9s .25s cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+    h1 .dot { color: var(--accent); display: inline-block; animation: pulse 2.4s 1.4s ease-in-out infinite; }
+    .line {
+      font: 400 clamp(1rem, 2.4vw, 1.25rem)/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--dim); min-height: 1.4em;
+      opacity: 0; animation: up .8s .6s forwards;
+    }
+    .line span { color: var(--fg); }
+    .cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--accent); vertical-align: -.18em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+
+    footer {
+      position: fixed; bottom: 24px; left: 0; right: 0; text-align: center;
+      font: 12px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .15em; color: var(--dim);
+      opacity: 0; animation: up .8s 1s forwards;
+    }
+
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; opacity: 1 !important; } }
   </style>
 </head>
 <body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
   <main>
-    <!-- Foto: Bild als foto.jpg ins Repo legen und den div ersetzen durch:
-         <img class="avatar" src="foto.jpg" alt="Foto von Juan" style="object-fit:cover"> -->
-    <div class="avatar" aria-hidden="true">J</div>
-
-    <h1>Hallo, ich bin Juan.</h1>
-    <p class="tagline">Ein, zwei Sätze, was du machst – z.B. Beruf, Wohnort, was dich antreibt.</p>
-
-    <h2>Über mich</h2>
-    <div class="card">
-      <p>Hier steht ein kurzer Text über dich: woher du kommst, was du beruflich machst und was dich interessiert.</p>
-    </div>
-
-    <h2>Was mich begeistert</h2>
-    <div class="card">
-      <ul>
-        <li>Hobby oder Interesse 1</li>
-        <li>Hobby oder Interesse 2</li>
-        <li>Projekt, auf das du stolz bist</li>
-      </ul>
-    </div>
-
-    <h2>Kontakt</h2>
-    <div class="links">
-      <!-- Nur eintragen, was öffentlich sichtbar sein soll -->
-      <a href="#">LinkedIn</a>
-      <a href="#">GitHub</a>
-    </div>
-
-    <footer>© <span id="y"></span> padilla.ch</footer>
+    <p class="label">Willkommen bei</p>
+    <h1>padilla<span class="dot">.</span>ch</h1>
+    <p class="line">&gt; <span id="t"></span><i class="cursor" aria-hidden="true"></i></p>
   </main>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+  <footer>© <span id="y"></span> · Made in Switzerland</footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Lichtschein folgt Maus / Finger
+    const root = document.documentElement;
+    addEventListener('pointermove', e => {
+      root.style.setProperty('--x', e.clientX + 'px');
+      root.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // Schreibmaschinen-Zeile
+    const lines = ['Hallo.', 'Schön, dass du da bist.', 'Hier entsteht etwas.', 'Bis bald.'];
+    const el = document.getElementById('t');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = lines[0]; }
+    else {
+      let i = 0, j = 0, del = false;
+      function tick() {
+        const w = lines[i];
+        el.textContent = w.slice(0, j);
+        if (!del && j === w.length) { del = true; return setTimeout(tick, 1800); }
+        if (del && j === 0) { del = false; i = (i + 1) % lines.length; return setTimeout(tick, 350); }
+        j += del ? -1 : 1;
+        setTimeout(tick, del ? 35 : 75);
+      }
+      setTimeout(tick, 1100);
+    }
+  </script>
 </body>
 </html>
